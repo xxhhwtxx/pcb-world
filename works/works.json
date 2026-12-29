@@ -1,0 +1,84 @@
+{
+  "$comment": "作品清单。每件作品一条；文件放在 works/<id>/<版本>/ 下，然后运行 npm run media。series 可选：china world city stained-glass tattoo engraving geometry mechanical myth craft curiosities cosmos festival（在 src/data/series.ts 里增删）。mask 可选：red black matte-black purple blue green white yellow。versions 省略时会自动扫描子文件夹。",
+  "works": [
+    {
+      "id": "ram-2027",
+      "series": "china",
+      "title": { "zh": "丁未羊年 · 三阳开泰", "en": "Year of the Goat 2027" },
+      "desc": {
+        "zh": "红色阻焊 + 蚀刻暗纹走线 + 沉金三色调工艺。盘角羊首居中，祥云、牡丹、瑞兽与回纹环绕，正反双面，背面文字正向可读。",
+        "en": "Three-tone red soldermask, etched under-mask traces and ENIG gold. A ram's head framed by clouds, peonies and guardian beasts; double-sided with right-way-round text on the back."
+      },
+      "mask": "red",
+      "size": "100 × 56.25 mm",
+      "date": "2026-12-28",
+      "tags": ["沉金", "双面", "生肖", "新年"],
+      "versions": ["v1"]
+    },
+    {
+      "id": "tiffany-peacock",
+      "series": "stained-glass",
+      "title": { "zh": "蒂芙尼孔雀", "en": "Tiffany Peacock" },
+      "desc": {
+        "zh": "Tiffany 彩色玻璃风格的孔雀与紫藤，金色铅条即走线，无铜区在逆光下像玻璃一样透出紫光。",
+        "en": "A Tiffany-style stained-glass peacock among wisteria. Gold came lines are traces; copper-free panes glow purple under backlight."
+      },
+      "mask": "purple",
+      "size": "100 × 56.25 mm",
+      "date": "2026-12-26",
+      "tags": ["沉金", "透光", "Art Nouveau"],
+      "versions": [
+        { "id": "v1", "label": { "zh": "经典框", "en": "Classic" } },
+        { "id": "v2", "label": { "zh": "柔光", "en": "Soft glow" } },
+        { "id": "v3", "label": { "zh": "拱窗", "en": "Arch" } },
+        { "id": "v4", "label": { "zh": "双拱 + 金手指", "en": "Twin arch" } }
+      ]
+    },
+    {
+      "id": "tattoo-flash",
+      "series": "tattoo",
+      "title": { "zh": "美式老派纹身 Flash", "en": "American Traditional Tattoo Flash" },
+      "desc": {
+        "zh": "鹰蛇搏斗、帆船、燕子、黑豹、匕首玫瑰，Sailor Jerry 式粗线条，黑阻焊 + 沉金 + 白丝印。",
+        "en": "Eagle vs snake, clipper ship, swallow, panther and dagger rose in bold Sailor Jerry lines — black mask, ENIG gold and white silkscreen."
+      },
+      "mask": "black",
+      "size": "100 × 56.25 mm",
+      "date": "2026-12-25",
+      "tags": ["沉金", "白丝印"],
+      "versions": [
+        { "id": "v1", "label": { "zh": "金边", "en": "Gold edge" } },
+        { "id": "v2", "label": { "zh": "电路底纹", "en": "Circuit" } },
+        { "id": "v3", "label": { "zh": "横幅", "en": "Banner" } }
+      ]
+    },
+    {
+      "id": "nyc-circuit",
+      "series": "city",
+      "title": { "zh": "城市电路 · 纽约", "en": "City as Circuit · New York" },
+      "desc": {
+        "zh": "曼哈顿的街道即走线、路口即过孔，哈德逊河与东河是无铜通道。收藏编号 No.18。",
+        "en": "Manhattan's streets as traces and intersections as vias; the Hudson and East River as copper-free channels. Collectible No.18."
+      },
+      "mask": "black",
+      "size": "100 × 56.25 mm",
+      "date": "2026-12-24",
+      "tags": ["沉金", "地图"],
+      "versions": ["v1"]
+    },
+    {
+      "id": "tokyo-circuit",
+      "series": "city",
+      "title": { "zh": "城市电路 · 东京", "en": "City as Circuit · Tokyo" },
+      "desc": {
+        "zh": "山手线与皇居为核心的东京电路地图，金色主干道与细密街巷交织。",
+        "en": "Tokyo mapped as a circuit around the Yamanote line and the Imperial Palace, gold arterials woven with fine streets."
+      },
+      "mask": "black",
+      "size": "100 × 56.25 mm",
+      "date": "2026-12-24",
+      "tags": ["沉金", "地图"],
+      "versions": ["v1"]
+    }
+  ]
+}

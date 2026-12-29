@@ -1,0 +1,13 @@
+{
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": ["/media/*", "/downloads/*", "/api/*", "/*.webp", "/*.svg", "/*.ico"]
+  },
+  "mimeTypes": {
+    ".zip": "application/zip",
+    ".webp": "image/webp"
+  },
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff"
+  }
+}

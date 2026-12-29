@@ -1,0 +1,337 @@
+[
+  {
+    "id": "ram-2027",
+    "series": "china",
+    "title": {
+      "zh": "丁未羊年 · 三阳开泰",
+      "en": "Year of the Goat 2027"
+    },
+    "desc": {
+      "zh": "红色阻焊 + 蚀刻暗纹走线 + 沉金三色调工艺。盘角羊首居中，祥云、牡丹、瑞兽与回纹环绕，正反双面，背面文字正向可读。",
+      "en": "Three-tone red soldermask, etched under-mask traces and ENIG gold. A ram's head framed by clouds, peonies and guardian beasts; double-sided with right-way-round text on the back."
+    },
+    "mask": "red",
+    "size": "100 × 56.25 mm",
+    "date": "2026-12-28",
+    "tags": [
+      "沉金",
+      "双面",
+      "生肖",
+      "新年"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "label": {
+          "zh": "",
+          "en": ""
+        },
+        "thumb": "/media/ram-2027/v1/thumb.webp",
+        "thumbW": 946,
+        "thumbH": 532,
+        "sides": {
+          "front": {
+            "render": {
+              "src": "/media/ram-2027/v1/render.webp",
+              "w": 946,
+              "h": 532
+            }
+          },
+          "back": {
+            "render": {
+              "src": "/media/ram-2027/v1/back-render.webp",
+              "w": 946,
+              "h": 532
+            }
+          }
+        },
+        "downloads": {
+          "png": "/downloads/ram-2027/v1/West-Trail_ram-2027_v1.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "tiffany-peacock",
+    "series": "stained-glass",
+    "title": {
+      "zh": "蒂芙尼孔雀",
+      "en": "Tiffany Peacock"
+    },
+    "desc": {
+      "zh": "Tiffany 彩色玻璃风格的孔雀与紫藤，金色铅条即走线，无铜区在逆光下像玻璃一样透出紫光。",
+      "en": "A Tiffany-style stained-glass peacock among wisteria. Gold came lines are traces; copper-free panes glow purple under backlight."
+    },
+    "mask": "purple",
+    "size": "100 × 56.25 mm",
+    "date": "2026-12-26",
+    "tags": [
+      "沉金",
+      "透光",
+      "Art Nouveau"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "label": {
+          "zh": "经典框",
+          "en": "Classic"
+        },
+        "thumb": "/media/tiffany-peacock/v1/thumb.webp",
+        "thumbW": 634,
+        "thumbH": 353,
+        "sides": {
+          "front": {
+            "ai": {
+              "src": "/media/tiffany-peacock/v1/ai.webp",
+              "w": 634,
+              "h": 353
+            }
+          }
+        },
+        "downloads": {
+          "png": "/downloads/tiffany-peacock/v1/West-Trail_tiffany-peacock_v1.png"
+        }
+      },
+      {
+        "id": "v2",
+        "label": {
+          "zh": "柔光",
+          "en": "Soft glow"
+        },
+        "thumb": "/media/tiffany-peacock/v2/thumb.webp",
+        "thumbW": 634,
+        "thumbH": 354,
+        "sides": {
+          "front": {
+            "ai": {
+              "src": "/media/tiffany-peacock/v2/ai.webp",
+              "w": 634,
+              "h": 354
+            }
+          }
+        },
+        "downloads": {
+          "png": "/downloads/tiffany-peacock/v2/West-Trail_tiffany-peacock_v2.png"
+        }
+      },
+      {
+        "id": "v3",
+        "label": {
+          "zh": "拱窗",
+          "en": "Arch"
+        },
+        "thumb": "/media/tiffany-peacock/v3/thumb.webp",
+        "thumbW": 634,
+        "thumbH": 354,
+        "sides": {
+          "front": {
+            "ai": {
+              "src": "/media/tiffany-peacock/v3/ai.webp",
+              "w": 634,
+              "h": 354
+            }
+          }
+        },
+        "downloads": {
+          "png": "/downloads/tiffany-peacock/v3/West-Trail_tiffany-peacock_v3.png"
+        }
+      },
+      {
+        "id": "v4",
+        "label": {
+          "zh": "双拱 + 金手指",
+          "en": "Twin arch"
+        },
+        "thumb": "/media/tiffany-peacock/v4/thumb.webp",
+        "thumbW": 634,
+        "thumbH": 354,
+        "sides": {
+          "front": {
+            "ai": {
+              "src": "/media/tiffany-peacock/v4/ai.webp",
+              "w": 634,
+              "h": 354
+            }
+          }
+        },
+        "downloads": {
+          "png": "/downloads/tiffany-peacock/v4/West-Trail_tiffany-peacock_v4.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "tattoo-flash",
+    "series": "tattoo",
+    "title": {
+      "zh": "美式老派纹身 Flash",
+      "en": "American Traditional Tattoo Flash"
+    },
+    "desc": {
+      "zh": "鹰蛇搏斗、帆船、燕子、黑豹、匕首玫瑰，Sailor Jerry 式粗线条，黑阻焊 + 沉金 + 白丝印。",
+      "en": "Eagle vs snake, clipper ship, swallow, panther and dagger rose in bold Sailor Jerry lines — black mask, ENIG gold and white silkscreen."
+    },
+    "mask": "black",
+    "size": "100 × 56.25 mm",
+    "date": "2026-12-25",
+    "tags": [
+      "沉金",
+      "白丝印"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "label": {
+          "zh": "金边",
+          "en": "Gold edge"
+        },
+        "thumb": "/media/tattoo-flash/v1/thumb.webp",
+        "thumbW": 634,
+        "thumbH": 262,
+        "sides": {
+          "front": {
+            "ai": {
+              "src": "/media/tattoo-flash/v1/ai.webp",
+              "w": 634,
+              "h": 262
+            }
+          }
+        },
+        "downloads": {
+          "png": "/downloads/tattoo-flash/v1/West-Trail_tattoo-flash_v1.png"
+        }
+      },
+      {
+        "id": "v2",
+        "label": {
+          "zh": "电路底纹",
+          "en": "Circuit"
+        },
+        "thumb": "/media/tattoo-flash/v2/thumb.webp",
+        "thumbW": 634,
+        "thumbH": 262,
+        "sides": {
+          "front": {
+            "ai": {
+              "src": "/media/tattoo-flash/v2/ai.webp",
+              "w": 634,
+              "h": 262
+            }
+          }
+        },
+        "downloads": {
+          "png": "/downloads/tattoo-flash/v2/West-Trail_tattoo-flash_v2.png"
+        }
+      },
+      {
+        "id": "v3",
+        "label": {
+          "zh": "横幅",
+          "en": "Banner"
+        },
+        "thumb": "/media/tattoo-flash/v3/thumb.webp",
+        "thumbW": 634,
+        "thumbH": 262,
+        "sides": {
+          "front": {
+            "ai": {
+              "src": "/media/tattoo-flash/v3/ai.webp",
+              "w": 634,
+              "h": 262
+            }
+          }
+        },
+        "downloads": {
+          "png": "/downloads/tattoo-flash/v3/West-Trail_tattoo-flash_v3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "nyc-circuit",
+    "series": "city",
+    "title": {
+      "zh": "城市电路 · 纽约",
+      "en": "City as Circuit · New York"
+    },
+    "desc": {
+      "zh": "曼哈顿的街道即走线、路口即过孔，哈德逊河与东河是无铜通道。收藏编号 No.18。",
+      "en": "Manhattan's streets as traces and intersections as vias; the Hudson and East River as copper-free channels. Collectible No.18."
+    },
+    "mask": "black",
+    "size": "100 × 56.25 mm",
+    "date": "2026-12-24",
+    "tags": [
+      "沉金",
+      "地图"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "label": {
+          "zh": "",
+          "en": ""
+        },
+        "thumb": "/media/nyc-circuit/v1/thumb.webp",
+        "thumbW": 634,
+        "thumbH": 353,
+        "sides": {
+          "front": {
+            "ai": {
+              "src": "/media/nyc-circuit/v1/ai.webp",
+              "w": 634,
+              "h": 353
+            }
+          }
+        },
+        "downloads": {
+          "png": "/downloads/nyc-circuit/v1/West-Trail_nyc-circuit_v1.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "tokyo-circuit",
+    "series": "city",
+    "title": {
+      "zh": "城市电路 · 东京",
+      "en": "City as Circuit · Tokyo"
+    },
+    "desc": {
+      "zh": "山手线与皇居为核心的东京电路地图，金色主干道与细密街巷交织。",
+      "en": "Tokyo mapped as a circuit around the Yamanote line and the Imperial Palace, gold arterials woven with fine streets."
+    },
+    "mask": "black",
+    "size": "100 × 56.25 mm",
+    "date": "2026-12-24",
+    "tags": [
+      "沉金",
+      "地图"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "label": {
+          "zh": "",
+          "en": ""
+        },
+        "thumb": "/media/tokyo-circuit/v1/thumb.webp",
+        "thumbW": 634,
+        "thumbH": 353,
+        "sides": {
+          "front": {
+            "ai": {
+              "src": "/media/tokyo-circuit/v1/ai.webp",
+              "w": 634,
+              "h": 353
+            }
+          }
+        },
+        "downloads": {
+          "png": "/downloads/tokyo-circuit/v1/West-Trail_tokyo-circuit_v1.png"
+        }
+      }
+    ]
+  }
+]
