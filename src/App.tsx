@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type CSSProperties } from 'react'
 import { AboutSection, FloatingContact } from './components/AboutContact'
+import { HeroCarousel3D } from './components/HeroCarousel3D'
 import { IntroAnimation } from './components/IntroAnimation'
 import { WorkCard } from './components/WorkCard'
 import { WorkModal } from './components/WorkModal'
@@ -7,14 +8,30 @@ import rawCatalog from './data/catalog.json'
 import { DEFAULT_ACCENT, SERIES, seriesById } from './data/series'
 import { SITE } from './data/site'
 import { l, t } from './i18n'
-import { IconClose, IconPlay, IconSearch } from './icons'
+import { IconClose, IconHeart, IconPlay, IconSearch } from './icons'
 import { useLikes } from './lib/likes'
 import { parseHash, useRoute } from './lib/route'
 import type { Lang, Work } from './types'
 
 const WORKS = rawCatalog as Work[]
 const LANG_KEY = 'pcbw_lang'
-const SEEN_KEY = 'pcbw_intro_seen'
+const SEEN_KEY = 'pcbw_intro_v2'
+
+function useColumnCount() {
+  const calc = () => {
+    if (typeof window === 'undefined') return 3
+    if (window.innerWidth < 680) return 2
+    if (window.innerWidth < 1120) return 3
+    return 4
+  }
+  const [cols, setCols] = useState(calc)
+  useEffect(() => {
+    const onResize = () => setCols(calc())
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+  return cols
+}
 
 export default function App() {
   const [lang, setLang] = useState<Lang>(() => {
@@ -25,7 +42,6 @@ export default function App() {
 
   const [route, setRoute] = useRoute()
   const [introState, setIntroState] = useState<{ open: boolean; fast: boolean }>(() => {
-    // 直接通过分享链接打开某个作品时跳过开场，直达作品大图
     if (parseHash().id) return { open: false, fast: true }
     const seen = localStorage.getItem(SEEN_KEY) === '1'
     return { open: true, fast: seen }
@@ -33,8 +49,9 @@ export default function App() {
 
   const [seriesFilter, setSeriesFilter] = useState<string>('all')
   const [query, setQuery] = useState('')
-  const [sort, setSort] = useState<'new' | 'popular'>('new')
+  const [sort, setSort] = useState<'popular' | 'curated'>('popular')
   const [hoverAccent, setHoverAccent] = useState<string | null>(null)
+  const colCount = useColumnCount()
 
   const { countOf, isLiked, toggle } = useLikes()
 
@@ -43,7 +60,6 @@ export default function App() {
     [route.id],
   )
 
-  /** 页面强调色：详情作品系列 > 当前选中系列 > 悬停卡片系列 > 默认沉金 */
   const activeAccent = useMemo(() => {
     if (activeWork) return seriesById(activeWork.series)?.accent || DEFAULT_ACCENT
     if (seriesFilter !== 'all') return seriesById(seriesFilter)?.accent || DEFAULT_ACCENT
@@ -60,7 +76,23 @@ export default function App() {
     localStorage.setItem(LANG_KEY, lang)
   }, [lang])
 
-  /** 只在筛选栏显示当前已有作品的系列（新增某系列作品后会自动出现） */
+  /** 首屏 3D 环：优先展示 featured 的 10 件最惊艳代表作 */
+  const heroWorks = useMemo(() => {
+    const feat = WORKS.filter((w) => w.featured)
+    return (feat.length >= 8 ? feat : WORKS).slice(0, 10)
+  }, [])
+
+  /** 实时高赞打样榜前 3 名 */
+  const podiumWorks = useMemo(() => {
+    return [...WORKS]
+      .sort((a, b) => {
+        const diff = countOf(b.id) - countOf(a.id)
+        if (diff !== 0) return diff
+        return (b.featured ? 1 : 0) - (a.featured ? 1 : 0)
+      })
+      .slice(0, 3)
+  }, [countOf])
+
   const activeSeries = useMemo(() => {
     const counts = new Map<string, number>()
     for (const w of WORKS) counts.set(w.series, (counts.get(w.series) || 0) + 1)
@@ -91,14 +123,22 @@ export default function App() {
       return hay.includes(q)
     })
 
+    if (sort === 'curated') return list
     return [...list].sort((a, b) => {
-      if (sort === 'popular') {
-        const diff = countOf(b.id) - countOf(a.id)
-        if (diff !== 0) return diff
-      }
-      return b.date.localeCompare(a.date)
+      const diff = countOf(b.id) - countOf(a.id)
+      if (diff !== 0) return diff
+      return (b.featured ? 1 : 0) - (a.featured ? 1 : 0)
     })
   }, [seriesFilter, query, sort, countOf])
+
+  /** 按列轮询分配：既保持原始画幅比例不裁切（瀑布流），又保证从左到右的名次顺序与 iOS 兼容性 */
+  const masonryCols = useMemo(() => {
+    const buckets: { work: Work; index: number }[][] = Array.from({ length: colCount }, () => [])
+    filtered.forEach((work, index) => {
+      buckets[index % colCount].push({ work, index })
+    })
+    return buckets
+  }, [filtered, colCount])
 
   const totalVersions = useMemo(
     () => WORKS.reduce((sum, w) => sum + w.versions.length, 0),
@@ -120,23 +160,13 @@ export default function App() {
 
       <header className="topbar">
         <div className="topbar-inner">
-          <a href="#works" className="brand">
-            <span className="brand-mark" aria-hidden>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                <rect x="2.5" y="4.5" width="19" height="15" rx="3.5" stroke="currentColor" strokeWidth="1.7" />
-                <path d="M6.5 9.5h4l2.5 2.5h4.5M6.5 15h4.5l2.5-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                <circle cx="13.5" cy="12" r="1.7" fill="currentColor" />
-              </svg>
-            </span>
-            <span className="brand-text">
-              {SITE.author}
-              <span className="brand-sep">·</span>
-              {t(lang, 'siteName')}
-            </span>
+          <a href="#top" className="brand">
+            <img src={SITE.avatar} alt="" width={30} height={30} className="brand-avatar" />
+            <span className="brand-text">{SITE.author}</span>
           </a>
 
           <nav className="nav-actions">
-            <a href="#works" className="nav-link">
+            <a href="#gallery" className="nav-link">
               {t(lang, 'navWorks')}
             </a>
             <a href="#about" className="nav-link">
@@ -149,50 +179,95 @@ export default function App() {
               title={t(lang, 'welcome')}
               aria-label={t(lang, 'welcome')}
             >
-              <IconPlay width={14} height={14} />
+              <IconPlay width={13} height={13} />
             </button>
             <button
               type="button"
               className="pill-btn lang-btn"
               onClick={() => setLang((cur) => (cur === 'zh' ? 'en' : 'zh'))}
             >
-              {lang === 'zh' ? 'EN' : '中文'}
+              {lang === 'zh' ? 'EN' : '中'}
             </button>
           </nav>
         </div>
       </header>
 
-      <main className="page-shell">
-        <section className="hero">
-          <div>
+      <main id="top" className="page-shell">
+        {/* First Viewport: Artistic Title + Uiverse 3D Rotating Masterpiece Ring */}
+        <section className="hero-showcase">
+          <div className="hero-copy">
             <h1 className="hero-title">{t(lang, 'heroTitle')}</h1>
             <p className="hero-sub">{t(lang, 'heroSub')}</p>
           </div>
 
-          <svg className="hero-trace" viewBox="0 0 240 92" fill="none" aria-hidden>
-            <path
-              d="M6 20H72L96 44H174L194 24H232M24 68H86L110 44M132 72H184L204 52H232"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-            <circle cx="6" cy="20" r="3.5" fill="currentColor" />
-            <circle cx="24" cy="68" r="3.5" stroke="currentColor" strokeWidth="1.6" fill="#0b0a0e" />
-            <circle cx="132" cy="72" r="3.5" fill="currentColor" />
-            <circle cx="232" cy="24" r="4" stroke="currentColor" strokeWidth="1.6" fill="#0b0a0e" />
-            <circle cx="232" cy="52" r="3.5" fill="currentColor" />
-          </svg>
+          <HeroCarousel3D
+            works={heroWorks}
+            lang={lang}
+            countOf={countOf}
+            onOpen={(picked) => setRoute({ id: picked.id, v: picked.versions[0].id })}
+          />
         </section>
 
-        <section id="works">
-          <div className="toolbar">
-            <div className="series-bar" role="tablist" aria-label={t(lang, 'series')}>
+        {/* Live Top-Voted Fabrication Leaderboard */}
+        {podiumWorks.length > 0 && (
+          <section className="podium-section" aria-label={t(lang, 'podiumTitle')}>
+            <div className="podium-header">
+              <h2 className="podium-heading">{t(lang, 'podiumTitle')}</h2>
+              <span className="podium-note">{t(lang, 'podiumHint')}</span>
+            </div>
+
+            <div className="podium-strip">
+              {podiumWorks.map((w, idx) => {
+                const votes = countOf(w.id)
+                const liked = isLiked(w.id)
+                return (
+                  <div key={w.id} className="podium-card">
+                    <span className={`podium-rank rank-${idx + 1}`}>0{idx + 1}</span>
+                    <button
+                      type="button"
+                      className="podium-thumb-btn"
+                      onClick={() => setRoute({ id: w.id, v: w.versions[0].id })}
+                    >
+                      <img src={w.versions[0].thumb} alt={l(lang, w.title)} loading="lazy" />
+                    </button>
+                    <div className="podium-meta">
+                      <button
+                        type="button"
+                        className="podium-name"
+                        onClick={() => setRoute({ id: w.id, v: w.versions[0].id })}
+                      >
+                        {l(lang, w.title)}
+                      </button>
+                      <span className="podium-count">
+                        {votes} {t(lang, 'votesUnit')}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      className={`vote-pill ${liked ? 'is-liked' : ''}`}
+                      onClick={() => toggle(w.id)}
+                      aria-pressed={liked}
+                    >
+                      <IconHeart filled={liked} width={14} height={14} />
+                      <span>{liked ? t(lang, 'votedBtn') : t(lang, 'voteBtn')}</span>
+                    </button>
+                  </div>
+                )
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* Gallery Wall */}
+        <section id="gallery" className="gallery-section">
+          <div className="filter-dock">
+            <div className="series-scroll" role="tablist" aria-label={t(lang, 'series')}>
               <button
                 type="button"
                 role="tab"
                 aria-selected={seriesFilter === 'all'}
                 className={`series-pill ${seriesFilter === 'all' ? 'is-active' : ''}`}
-                style={{ '--pill-color': DEFAULT_ACCENT } as React.CSSProperties}
+                style={{ '--pill-color': DEFAULT_ACCENT } as CSSProperties}
                 onClick={() => setSeriesFilter('all')}
               >
                 <span>{t(lang, 'all')}</span>
@@ -206,7 +281,7 @@ export default function App() {
                   role="tab"
                   aria-selected={seriesFilter === s.id}
                   className={`series-pill ${seriesFilter === s.id ? 'is-active' : ''}`}
-                  style={{ '--pill-color': s.accent } as React.CSSProperties}
+                  style={{ '--pill-color': s.accent } as CSSProperties}
                   onClick={() => setSeriesFilter((cur) => (cur === s.id ? 'all' : s.id))}
                 >
                   <i className="series-swatch" />
@@ -216,7 +291,7 @@ export default function App() {
               ))}
             </div>
 
-            <div className="controls-right">
+            <div className="controls-bar">
               <div className="search-box">
                 <IconSearch width={15} height={15} />
                 <input
@@ -239,15 +314,22 @@ export default function App() {
                 )}
               </div>
 
-              <select
-                className="sort-select"
-                value={sort}
-                onChange={(e) => setSort(e.target.value as 'new' | 'popular')}
-                aria-label="Sort"
-              >
-                <option value="new">{t(lang, 'sortNew')}</option>
-                <option value="popular">{t(lang, 'sortPopular')}</option>
-              </select>
+              <div className="sort-seg" role="group">
+                <button
+                  type="button"
+                  className={`sort-btn ${sort === 'popular' ? 'is-active' : ''}`}
+                  onClick={() => setSort('popular')}
+                >
+                  {t(lang, 'sortPopular')}
+                </button>
+                <button
+                  type="button"
+                  className={`sort-btn ${sort === 'curated' ? 'is-active' : ''}`}
+                  onClick={() => setSort('curated')}
+                >
+                  {t(lang, 'sortNew')}
+                </button>
+              </div>
             </div>
           </div>
 
@@ -256,18 +338,23 @@ export default function App() {
           ) : filtered.length === 0 ? (
             <div className="empty-state">{t(lang, 'empty')}</div>
           ) : (
-            <div className="works-grid">
-              {filtered.map((w) => (
-                <WorkCard
-                  key={w.id}
-                  work={w}
-                  lang={lang}
-                  likes={countOf(w.id)}
-                  liked={isLiked(w.id)}
-                  onOpen={(picked) => setRoute({ id: picked.id, v: picked.versions[0].id })}
-                  onLike={toggle}
-                  onHoverAccent={setHoverAccent}
-                />
+            <div className="masonry-wall">
+              {masonryCols.map((col, ci) => (
+                <div key={ci} className="masonry-col">
+                  {col.map(({ work, index }) => (
+                    <WorkCard
+                      key={work.id}
+                      work={work}
+                      rank={sort === 'popular' && seriesFilter === 'all' && !query ? index : undefined}
+                      lang={lang}
+                      likes={countOf(work.id)}
+                      liked={isLiked(work.id)}
+                      onOpen={(picked) => setRoute({ id: picked.id, v: picked.versions[0].id })}
+                      onLike={toggle}
+                      onHoverAccent={setHoverAccent}
+                    />
+                  ))}
+                </div>
               ))}
             </div>
           )}

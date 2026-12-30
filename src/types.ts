@@ -27,6 +27,10 @@ export interface Work {
   title: L10n
   desc: L10n
   mask: string
+  /** 用于 3D 环与卡片光晕的 RGB 三元组，例如 "182, 124, 255" */
+  rgb?: string
+  /** 是否入选首屏 3D 旋转精选环 */
+  featured?: boolean
   size?: string
   date: string
   tags: string[]
